@@ -42,18 +42,15 @@
 
 @code {
 	IEnumerable<TaskItem>? tasks;
-
 	protected override async Task OnInitializedAsync()
 	{
 		await base.OnInitializedAsync();
 		tasks = await data.GetTaskItemsAsync();
 	}
-
 	void AddTask()
 	{
 		navigate.NavigateTo("tasks/add");
 	}
-
 	async Task DeleteTask(int id)
 	{
 		await data.DeleteAsync(id);
